@@ -1,0 +1,18 @@
+```mermaid
+graph TD
+  Browser[User Browser] --> ACA[Azure Container Apps - PetClinic]
+  ACA --> MySQL_AZ[Azure Database for MySQL Flexible Server (Private Access)]
+
+  subgraph OnPrem[On-Prem Simulation (Local Docker)]
+    Nginx[Ingress/localhost:8080] --> AppLocal[PetClinic container]
+    AppLocal --> MySQLLocal[MySQL 8 container]
+  end
+
+  subgraph AzureVNet[Azure VNet]
+    Jumpbox[Jumpbox VM (restore + validation)]
+    PrivateDNS[Private DNS Zone<br/>privatelink.mysql.database.azure.com]
+  end
+
+  Jumpbox --> MySQL_AZ
+  ACA --> PrivateDNS
+  Jumpbox --> PrivateDNS
