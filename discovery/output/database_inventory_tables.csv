@@ -1,0 +1,7 @@
+petclinic,owners,InnoDB,0
+petclinic,pets,InnoDB,0
+petclinic,specialties,InnoDB,3
+petclinic,types,InnoDB,6
+petclinic,vet_specialties,InnoDB,5
+petclinic,vets,InnoDB,2
+petclinic,visits,InnoDB,0
